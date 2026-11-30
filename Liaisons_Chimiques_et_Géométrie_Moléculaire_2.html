@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>50 QCM — Liaisons Chimiques &amp; Géométrie Moléculaire (Lewis &amp; VSEPR)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Header */
+    .hero-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      margin: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Status cards (Vitals Treatment 1) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .kpi-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+    .kpi-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+    /* Progress bar with reference-range band (Vitals Treatment 5) */
+    .progress-track {
+      position: relative;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-target-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 70%;
+      right: 0;
+      background: color-mix(in srgb, var(--tertiary) 18%, transparent);
+      border-left: 1px dashed var(--tertiary);
+    }
+
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill[data-status="ok"] { background: var(--tertiary); }
+
+    /* Chips (Vitals Treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="neutral"] {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Control Panel & Navigator */
+    .control-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    .control-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-low);
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* 1-50 Navigator Matrix */
+    .nav-details {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .nav-summary {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      user-select: none;
+    }
+
+    .nav-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .nav-cell {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-cell:hover {
+      background: var(--surface-container-low);
+      transform: translateY(-1px);
+    }
+    .nav-cell[data-state="correct"] {
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      border-color: var(--tertiary);
+      font-weight: 600;
+    }
+    .nav-cell[data-state="wrong"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+      border-color: var(--error);
+      font-weight: 600;
+    }
+    .nav-cell[data-active="true"] {
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Section & Questions List */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-meta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .qcm-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .qcm-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+      scroll-margin-top: var(--space-lg);
+    }
+    .qcm-card[data-result="correct"] { border-left-color: var(--tertiary); }
+    .qcm-card[data-result="wrong"] { border-left-color: var(--error); }
+
+    .qcm-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .qcm-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .q-prompt {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.09375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-status-icon {
+      display: inline-flex;
+      align-items: center;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .option-btn[data-state="correct"] {
+      background: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .option-btn[data-state="correct"] .opt-letter {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn[data-state="correct"] .opt-status-icon {
+      color: var(--tertiary);
+    }
+
+    .option-btn[data-state="wrong"] {
+      background: color-mix(in srgb, var(--error) 9%, var(--background));
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn[data-state="wrong"] .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn[data-state="wrong"] .opt-status-icon {
+      color: var(--error);
+    }
+
+    .option-btn[data-state="muted"] {
+      opacity: 0.65;
+    }
+
+    /* Explanation callout */
+    .explanation-box {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border-left: var(--status-bar-width) solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .explanation-box[data-result="correct"] {
+      background: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+      border-left-color: var(--tertiary);
+    }
+    .explanation-box[data-result="wrong"] {
+      background: color-mix(in srgb, var(--error) 6%, var(--background));
+      border-left-color: var(--error);
+    }
+
+    .explanation-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .explanation-layout.has-diagram {
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    }
+    @container (max-width: 540px) {
+      .explanation-layout.has-diagram {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .explanation-heading {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .explanation-box[data-result="correct"] .explanation-heading { color: var(--secondary); }
+    .explanation-box[data-result="wrong"] .explanation-heading { color: var(--error); }
+
+    .explanation-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.975rem;
+      line-height: 1.55;
+      max-width: 66ch;
+    }
+
+    /* Chemical SVG Diagrams */
+    .chem-diagram {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .chem-diagram svg {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      display: block;
+    }
+
+    .chem-diagram-caption {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* SVG token styling */
+    .svg-bond { stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; }
+    .svg-bond-back { stroke: var(--outline); stroke-width: 2; stroke-dasharray: 3 3; stroke-linecap: round; }
+    .svg-bond-front { stroke: var(--primary); stroke-width: 4; stroke-linecap: round; }
+    .svg-lone { stroke: var(--error); stroke-width: 2.5; stroke-linecap: round; }
+    .svg-lobe { fill: color-mix(in srgb, var(--error) 14%, var(--background)); stroke: var(--error); stroke-width: 1.5; }
+    .svg-lobe-dot { fill: var(--error); }
+    .svg-lacune { fill: var(--background); stroke: var(--warning); stroke-width: 2; stroke-dasharray: 4 2; }
+    .svg-atom-bg { fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-atom-center { fill: var(--primary-container); stroke: var(--primary); stroke-width: 1.75; }
+    .svg-label { font-family: var(--font-headline); font-weight: 700; font-size: 13px; fill: var(--on-surface); text-anchor: middle; dominant-baseline: central; }
+    .svg-angle-arc { fill: none; stroke: var(--tertiary); stroke-width: 1.5; }
+    .svg-angle-text { font-family: var(--font-mono); font-weight: 600; font-size: 11px; fill: var(--secondary); text-anchor: middle; }
+
+    /* Focus mode navigation bar */
+    .focus-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Bilan final */
+    .summary-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .chapter-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .chapter-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chapter-row-top {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .chapter-bar-track {
+      position: relative;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+
+    .chapter-bar-target {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 70%;
+      right: 0;
+      background: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      border-left: 1px dashed var(--tertiary);
+    }
+
+    .chapter-bar-fill {
+      position: relative;
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chapter-bar-fill[data-status="ok"] { background: var(--tertiary); }
+    .chapter-bar-fill[data-status="alert"] { background: var(--error); }
+
+    /* VSEPR Reference Table */
+    .memo-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .memo-summary {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    table.vsepr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .vsepr-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    .vsepr-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+
+    .mono-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+
+    .empty-state {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    .footer-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 720px) {
+      .explanation-layout.has-diagram {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .qcm-card, .control-panel, .summary-card {
+        padding: var(--space-md);
+      }
+      .option-btn {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+      <header class="hero-header">
+        <p class="kicker">UE1 · Chimie Organique · Modèle de Lewis &amp; Méthode VSEPR</p>
+        <h1 class="title">Liaisons chimiques et géométrie moléculaire : 50 QCM auto-correctifs</h1>
+        <p class="lede">
+          Entraînement complet et progressif sur les liaisons covalentes, la règle de l’octet, les lacunes électroniques, l’hypervalence, la notation AX<sub>m</sub>E<sub>n</sub>, les géométries 3D et les angles de liaison, avec validation immédiate et explications détaillées.
+        </p>
+      </header>
+
+      <!-- Tableau de bord en direct -->
+      <section class="kpi-grid" aria-label="Tableau de bord de progression">
+        <article class="status-card" id="card-score" data-status="neutral">
+          <div class="kpi-top">
+            <h2 class="kpi-label">Score actuel</h2>
+            <span class="chip" id="chip-grade" data-status="info">En cours</span>
+          </div>
+          <p class="kpi-value" id="kpi-score">0 / 50</p>
+          <p class="kpi-caption" id="kpi-note-20">Équivalent : 0,0 / 20</p>
+        </article>
+
+        <article class="status-card" id="card-progress" data-status="neutral">
+          <div class="kpi-top">
+            <h2 class="kpi-label">Progression</h2>
+            <span class="chip" data-status="neutral">Cible ≥ 70 %</span>
+          </div>
+          <p class="kpi-value" id="kpi-progress">0 / 50</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-target-band" title="Zone cible ≥ 70 %"></div>
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </article>
+
+        <article class="status-card" id="card-accuracy" data-status="neutral">
+          <div class="kpi-top">
+            <h2 class="kpi-label">Taux de réussite</h2>
+            <span class="chip" id="chip-errors" data-status="neutral">0 erreur</span>
+          </div>
+          <p class="kpi-value" id="kpi-accuracy">—</p>
+          <p class="kpi-caption" id="kpi-accuracy-detail">Répondez à une première question pour calculer la précision.</p>
+        </article>
+
+        <article class="status-card" data-status="neutral">
+          <div class="kpi-top">
+            <h2 class="kpi-label">Pilotage</h2>
+            <span class="chip" id="chip-mode" data-status="info">Liste (50)</span>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" id="btn-toggle-mode" onclick="toggleViewMode()">
+              Mode Focus (1 par 1)
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-quiz" onclick="handleResetQuiz(this)">
+              Réinitialiser
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panneau de filtres et grille 1 à 50 -->
+      <section class="control-panel" aria-label="Filtres et navigation rapide">
+        <div class="control-top-row">
+          <div class="control-group">
+            <span class="control-label">Filtrer par chapitre</span>
+            <div class="pill-row" id="chapter-filters" role="group" aria-label="Chapitres du cours">
+              <button type="button" class="filter-pill" data-chapter="all" aria-pressed="true" onclick="setChapterFilter('all')">Tous (50)</button>
+              <button type="button" class="filter-pill" data-chapter="1" aria-pressed="false" onclick="setChapterFilter('1')">1. Lewis (10)</button>
+              <button type="button" class="filter-pill" data-chapter="2" aria-pressed="false" onclick="setChapterFilter('2')">2. Octet &amp; multiples (10)</button>
+              <button type="button" class="filter-pill" data-chapter="3" aria-pressed="false" onclick="setChapterFilter('3')">3. Lacune &amp; hypervalence (10)</button>
+              <button type="button" class="filter-pill" data-chapter="4" aria-pressed="false" onclick="setChapterFilter('4')">4. VSEPR n = 0 (10)</button>
+              <button type="button" class="filter-pill" data-chapter="5" aria-pressed="false" onclick="setChapterFilter('5')">5. VSEPR n &gt; 0 (10)</button>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <div class="control-group">
+              <label class="control-label" for="select-status">Statut</label>
+              <select id="select-status" class="select-input" onchange="setStatusFilter(this.value)">
+                <option value="all">Toutes les questions</option>
+                <option value="unanswered">À faire uniquement</option>
+                <option value="wrong">Erreurs à revoir</option>
+                <option value="correct">Réussies</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Ordre &amp; bilan</span>
+              <div class="actions-row">
+                <button type="button" class="btn btn-secondary" id="btn-shuffle" onclick="toggleShuffleOrder()">
+                  Mélanger
+                </button>
+                <button type="button" class="btn btn-ghost" onclick="scrollToSummary()">
+                  Voir le bilan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="nav-details" open>
+          <summary class="nav-summary">
+            Grille de suivi rapide (Q01 à Q50) — cliquez sur un numéro pour accéder directement à la question
+          </summary>
+          <div class="nav-matrix" id="nav-matrix" role="navigation" aria-label="Accès direct aux 50 questions"></div>
+        </details>
+      </section>
+
+      <!-- En-tête de liste -->
+      <div class="section-header">
+        <h2 class="section-title" id="list-heading">Questionnaire interactif</h2>
+        <span class="section-meta" id="list-meta">50 questions affichées</span>
+      </div>
+
+      <!-- Barre de navigation Focus (visible uniquement en mode Focus) -->
+      <div class="focus-nav-bar" id="focus-nav-bar" hidden>
+        <button type="button" class="btn btn-ghost" id="btn-prev-focus" onclick="stepFocus(-1)">
+          ← Question précédente
+        </button>
+        <span class="section-meta" id="focus-counter">Question 1 sur 50</span>
+        <button type="button" class="btn btn-primary" id="btn-next-focus" onclick="stepFocus(1)">
+          Question suivante →
+        </button>
+      </div>
+
+      <!-- Conteneur des QCM -->
+      <section class="qcm-list" id="qcm-container" aria-live="polite"></section>
+
+      <!-- Bilan final détaillé -->
+      <section class="summary-card" id="bilan-final" aria-label="Bilan final et maîtrise par chapitre">
+        <div class="summary-header">
+          <div>
+            <p class="kicker">Synthèse de performance</p>
+            <h2 class="section-title" id="summary-title">Bilan de votre entraînement</h2>
+            <p class="lede" id="summary-verdict">
+              Commencez le questionnaire ci-dessus pour obtenir votre score détaillé et vos axes de révision par thème.
+            </p>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-secondary" onclick="filterToErrors()">
+              Revoir mes erreurs
+            </button>
+            <button type="button" class="btn btn-primary" onclick="exportSummaryReport()">
+              Exporter le bilan (.txt)
+            </button>
+          </div>
+        </div>
+
+        <div class="chapter-bars" id="chapter-bars"></div>
+      </section>
+
+      <!-- Mémo VSEPR récapitulatif du cours -->
+      <section class="memo-card" aria-label="Tableau récapitulatif VSEPR">
+        <details>
+          <summary class="memo-summary">
+            <span>Tableau mémo VSEPR — Correspondances m + n, géométries et angles à connaître</span>
+            <span class="chip" data-status="info">Référence de cours</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="vsepr-table">
+              <thead>
+                <tr>
+                  <th>m + n</th>
+                  <th>Type VSEPR</th>
+                  <th>Géométrie moléculaire</th>
+                  <th>Angles de liaison</th>
+                  <th>Exemples du cours</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono-code">2</td>
+                  <td class="mono-code">AX<sub>2</sub></td>
+                  <td>Linéaire</td>
+                  <td class="mono-code">180°</td>
+                  <td>BeCl<sub>2</sub>, CO<sub>2</sub>, HCN, C<sub>2</sub>H<sub>2</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">3</td>
+                  <td class="mono-code">AX<sub>3</sub></td>
+                  <td>Trigonale plane</td>
+                  <td class="mono-code">120°</td>
+                  <td>BF<sub>3</sub>, BH<sub>3</sub>, CH<sub>2</sub>O, SO<sub>3</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">3</td>
+                  <td class="mono-code">AX<sub>2</sub>E<sub>1</sub></td>
+                  <td>Coudée (en V)</td>
+                  <td class="mono-code">&lt; 120°</td>
+                  <td>SO<sub>2</sub> (~119°), SnCl<sub>2</sub>, O<sub>3</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">4</td>
+                  <td class="mono-code">AX<sub>4</sub></td>
+                  <td>Tétraédrique</td>
+                  <td class="mono-code">109,5°</td>
+                  <td>CH<sub>4</sub>, NH<sub>4</sub><sup>+</sup>, CCl<sub>4</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">4</td>
+                  <td class="mono-code">AX<sub>3</sub>E<sub>1</sub></td>
+                  <td>Pyramide trigonale</td>
+                  <td class="mono-code">&lt; 109,5° (~107°)</td>
+                  <td>NH<sub>3</sub>, PH<sub>3</sub>, H<sub>3</sub>O<sup>+</sup></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">4</td>
+                  <td class="mono-code">AX<sub>2</sub>E<sub>2</sub></td>
+                  <td>Coudée (en V)</td>
+                  <td class="mono-code">&lt; 109,5° (~104,5°)</td>
+                  <td>H<sub>2</sub>O, H<sub>2</sub>S, OF<sub>2</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">5</td>
+                  <td class="mono-code">AX<sub>5</sub></td>
+                  <td>Bipyramide trigonale</td>
+                  <td class="mono-code">90°, 120°, 180°</td>
+                  <td>PCl<sub>5</sub>, PF<sub>5</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">5</td>
+                  <td class="mono-code">AX<sub>4</sub>E<sub>1</sub></td>
+                  <td>Bascule (tétraèdre déformé)</td>
+                  <td class="mono-code">&lt; 90° et &lt; 120°</td>
+                  <td>SF<sub>4</sub>, TeCl<sub>4</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">5</td>
+                  <td class="mono-code">AX<sub>3</sub>E<sub>2</sub></td>
+                  <td>Forme en T</td>
+                  <td class="mono-code">&lt; 90°</td>
+                  <td>ClF<sub>3</sub>, BrF<sub>3</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">5</td>
+                  <td class="mono-code">AX<sub>2</sub>E<sub>3</sub></td>
+                  <td>Linéaire</td>
+                  <td class="mono-code">180°</td>
+                  <td>XeF<sub>2</sub>, I<sub>3</sub><sup>−</sup></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">6</td>
+                  <td class="mono-code">AX<sub>6</sub></td>
+                  <td>Octaédrique</td>
+                  <td class="mono-code">90° (et 180°)</td>
+                  <td>SF<sub>6</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">6</td>
+                  <td class="mono-code">AX<sub>5</sub>E<sub>1</sub></td>
+                  <td>Pyramide à base carrée</td>
+                  <td class="mono-code">&lt; 90°</td>
+                  <td>BrF<sub>5</sub>, IF<sub>5</sub></td>
+                </tr>
+                <tr>
+                  <td class="mono-code">6</td>
+                  <td class="mono-code">AX<sub>4</sub>E<sub>2</sub></td>
+                  <td>Plan carré</td>
+                  <td class="mono-code">90°</td>
+                  <td>XeF<sub>4</sub>, ICl<sub>4</sub><sup>−</sup></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <footer class="footer-note">
+        Contenu pédagogique conçu d’après le programme d’UE1 Chimie Organique (Liaisons chimiques, modèle de Lewis, lacunes électroniques, hypervalence et méthode VSEPR).
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTER_NAMES = {
+      1: `Chapitre 1 · Modèle de Lewis`,
+      2: `Chapitre 2 · Règle de l’octet & liaisons multiples`,
+      3: `Chapitre 3 · Lacune électronique & hypervalence`,
+      4: `Chapitre 4 · VSEPR sans doublet libre (n = 0)`,
+      5: `Chapitre 5 · VSEPR avec doublets libres (n > 0)`
+    };
+
+    const QUESTIONS = [
+      // === CHAPITRE 1 : MODÈLE DE LEWIS (Q1–Q10) ===
+      {
+        id: 1,
+        chapter: 1,
+        tag: `Cours`,
+        prompt: `Quels éléments chimiques constituent majoritairement les molécules covalentes étudiées dans le cours de liaisons chimiques ?`,
+        options: [
+          `Les métaux de transition appartenant au bloc d`,
+          `Les éléments du bloc p appartenant à la classe des non-métaux`,
+          `Les métaux alcalins et alcalino-terreux du bloc s`,
+          `Exclusivement les gaz rares de la 18e colonne`
+        ],
+        correct: 1,
+        explanation: `Les molécules covalentes sont constituées majoritairement par les éléments du bloc p de la classe des non-métaux (carbone, azote, oxygène, soufre, phosphore, halogènes…), souvent liés à l’hydrogène.`
+      },
+      {
+        id: 2,
+        chapter: 1,
+        tag: `Cours`,
+        prompt: `Quels électrons d’un atome participent effectivement aux liaisons covalentes dans le modèle de Lewis ?`,
+        options: [
+          `Uniquement les électrons de cœur situés sur la couche 1s`,
+          `Tous les électrons de l’atome sans distinction de couche`,
+          `Uniquement les électrons de valence (couche externe)`,
+          `Uniquement les électrons appariés des sous-couches internes`
+        ],
+        correct: 2,
+        explanation: `Seuls les électrons de valence (situés sur la couche externe de l’atome) participent aux liaisons covalentes et sont représentés dans la théorie de Lewis.`
+      },
+      {
+        id: 3,
+        chapter: 1,
+        tag: `Cours`,
+        prompt: `Comment se forme une liaison covalente simple entre deux atomes selon la théorie de Lewis ?`,
+        options: [
+          `Par mise en commun de deux électrons célibataires fournis chacun par l’un des deux atomes`,
+          `Par transfert définitif d’un électron d’un atome vers l’autre pour former deux ions`,
+          `Par recouvrement de deux doublets non liants déjà complets`,
+          `Par mise en commun de quatre électrons entre deux noyaux identiques`
+        ],
+        correct: 0,
+        explanation: `Une liaison covalente simple correspond à un doublet liant : chacun des deux atomes fournit un électron célibataire de sa couche de valence (occupant une case quantique), et ces deux électrons s’apparient pour être mis en commun.`
+      },
+      {
+        id: 4,
+        chapter: 1,
+        tag: `Représentation`,
+        prompt: `Dans la représentation schématique de Lewis d’une molécule, que désigne un trait tracé sur le côté d’un seul atome (sans relier un autre atome) ?`,
+        options: [
+          `Une liaison covalente simple`,
+          `Une lacune électronique`,
+          `Un électron célibataire instable`,
+          `Un doublet non liant (ou doublet libre)`
+        ],
+        correct: 3,
+        explanation: `Dans le cours, le trait entre deux atomes représente un doublet liant (liaison covalente), tandis que le trait placé sur le côté d’un atome représente un doublet électronique n’assurant pas de liaison : un doublet non liant (ou libre).`
+      },
+      {
+        id: 5,
+        chapter: 1,
+        tag: `Application`,
+        prompt: `Dans le schéma de Lewis de l’atome d’azote isolé à l’état fondamental (<sub>7</sub>N, 5 électrons de valence), quelle est la répartition exacte de ces électrons ?`,
+        options: [
+          `5 électrons célibataires et 0 doublet non liant`,
+          `3 électrons célibataires et 1 doublet non liant`,
+          `1 électron célibataire et 2 doublets non liants`,
+          `2 électrons célibataires et 1 doublet non liant`
+        ],
+        correct: 1,
+        explanation: `L’azote (1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>3</sup>) possède 5 électrons de valence : 1 doublet non liant (2s<sup>2</sup>) et 3 électrons célibataires (2p<sup>3</sup>). Il pourra donc former 3 liaisons covalentes simples tout en gardant 1 doublet libre.`
+      },
+      {
+        id: 6,
+        chapter: 1,
+        tag: `Application`,
+        prompt: `Dans la molécule d’eau (H<sub>2</sub>O), combien de doublets liants et de doublets non liants entourent l’atome central d’oxygène ?`,
+        options: [
+          `2 doublets liants et 2 doublets non liants`,
+          `2 doublets liants et 1 doublet non liant`,
+          `4 doublets liants et 0 doublet non liant`,
+          `1 doublet liant et 3 doublets non liants`
+        ],
+        correct: 0,
+        explanation: `L’oxygène (<sub>8</sub>O, 6 électrons de valence) engage ses 2 électrons célibataires dans 2 liaisons simples O–H (2 doublets liants) et conserve 2 doublets non liants.`,
+        diagram: `lewis_h2o`
+      },
+      {
+        id: 7,
+        chapter: 1,
+        tag: `Application`,
+        prompt: `Combien de doublets non liants compte-t-on au total sur l’ensemble de la molécule de dichlore (Cl<sub>2</sub>) ?`,
+        options: [
+          `2 doublets non liants`,
+          `3 doublets non liants`,
+          `6 doublets non liants`,
+          `7 doublets non liants`
+        ],
+        correct: 2,
+        explanation: `Chaque atome de chlore (<sub>17</sub>Cl, 7 électrons de valence) possède 3 doublets non liants et 1 électron célibataire. Les deux atomes partagent 1 doublet liant Cl–Cl et conservent 3 + 3 = 6 doublets non liants au total.`
+      },
+      {
+        id: 8,
+        chapter: 1,
+        tag: `Application`,
+        prompt: `Quelle proposition décrit exactement la structure de Lewis de la molécule d’ammoniac (NH<sub>3</sub>) ?`,
+        options: [
+          `3 doublets liants et 0 doublet non liant sur l’azote`,
+          `3 doublets liants et 1 doublet non liant sur l’azote`,
+          `2 doublets liants et 2 doublets non liants sur l’azote`,
+          `4 doublets liants et 1 doublet non liant sur l’azote`
+        ],
+        correct: 1,
+        explanation: `L’azote met en commun ses 3 électrons célibataires avec 3 atomes d’hydrogène (3 doublets liants N–H) et conserve 1 doublet non liant, totalisant 8 électrons autour de N.`
+      },
+      {
+        id: 9,
+        chapter: 1,
+        tag: `Cours`,
+        prompt: `À quel type d’interactions le modèle de Lewis s’adresse-t-il spécifiquement selon le cours ?`,
+        options: [
+          `Uniquement aux liaisons ioniques entre cations et anions`,
+          `Uniquement aux liaisons métalliques`,
+          `Uniquement aux liaisons covalentes`,
+          `Exclusivement aux interactions de van der Waals`
+        ],
+        correct: 2,
+        explanation: `Le modèle de Lewis est conçu uniquement pour décrire les liaisons covalentes (partage de paires d’électrons entre atomes non métalliques) et évaluer la topologie des molécules covalentes.`
+      },
+      {
+        id: 10,
+        chapter: 1,
+        tag: `Application`,
+        prompt: `Dans le méthane (CH<sub>4</sub>), combien de doublets liants et de doublets non liants entourent l’atome central de carbone ?`,
+        options: [
+          `4 doublets liants et 0 doublet non liant`,
+          `2 doublets liants et 2 doublets non liants`,
+          `3 doublets liants et 1 doublet non liant`,
+          `4 doublets liants et 1 doublet non liant`
+        ],
+        correct: 0,
+        explanation: `Le carbone possède 4 électrons de valence (4 électrons célibataires après passage à l’état de valence 2s<sup>1</sup> 2p<sup>3</sup>). Il forme 4 liaisons simples C–H (4 doublets liants) et ne porte aucun doublet non liant.`
+      },
+
+      // === CHAPITRE 2 : RÈGLE DE L’OCTET & LIAISONS MULTIPLES (Q11–Q20) ===
+      {
+        id: 11,
+        chapter: 2,
+        tag: `Cours`,
+        prompt: `Selon la règle de l’octet, quelle configuration électronique les atomes cherchent-ils à acquérir lorsqu’ils forment une molécule ?`,
+        options: [
+          `La configuration électronique du gaz rare voisin (8 électrons de valence, ou 2 pour H)`,
+          `Une couche externe contenant exactement 10 électrons`,
+          `Une couche externe totalement vidée de ses électrons`,
+          `La configuration d’un métal alcalin de la période suivante`
+        ],
+        correct: 0,
+        explanation: `Pour former une molécule stable, les atomes s’associent afin d’acquérir la configuration électronique du gaz rare voisin : 8 électrons sur la couche de valence (octet), ou 2 électrons pour l’hydrogène (duet, configuration de l’hélium).`
+      },
+      {
+        id: 12,
+        chapter: 2,
+        tag: `Cours`,
+        prompt: `Pour quelle série d’éléments la règle de l’octet sera-t-elle toujours respectée dans les édifices stables ?`,
+        options: [
+          `P, S, Cl, Br`,
+          `B, Al, Be, Mg`,
+          `C, N, O, F`,
+          `Si, P, As, Se`
+        ],
+        correct: 2,
+        explanation: `Les éléments de la deuxième période C, N, O et F ne disposent que de 4 cases quantiques de valence (2s et 2p) : ils respectent toujours la règle de l’octet et ne peuvent jamais dépasser 8 électrons.`
+      },
+      {
+        id: 13,
+        chapter: 2,
+        tag: `Application`,
+        prompt: `Dans la molécule de chlorure d’hydrogène (HCl), combien d’électrons entourent respectivement H et Cl sur leur couche externe ?`,
+        options: [
+          `2 électrons pour H (duet) et 8 électrons pour Cl (octet)`,
+          `8 électrons pour H et 8 électrons pour Cl`,
+          `1 électron pour H et 7 électrons pour Cl`,
+          `2 électrons pour H et 6 électrons pour Cl`
+        ],
+        correct: 0,
+        explanation: `Grâce au doublet liant H–Cl, l’hydrogène est entouré de 2 électrons (duet, comme He) et le chlore est entouré de 8 électrons (1 doublet liant + 3 doublets non liants, comme Ar).`
+      },
+      {
+        id: 14,
+        chapter: 2,
+        tag: `Liaisons multiples`,
+        prompt: `Dans la structure de Lewis du dioxygène (O<sub>2</sub>), quelle est la nature de la liaison entre les deux atomes O et combien de doublets non liants reste-t-il au total ?`,
+        options: [
+          `Liaison simple (2 électrons partagés) et 6 doublets non liants au total`,
+          `Liaison double (4 électrons partagés) et 4 doublets non liants au total`,
+          `Liaison triple (6 électrons partagés) et 2 doublets non liants au total`,
+          `Liaison double (4 électrons partagés) et 2 doublets non liants au total`
+        ],
+        correct: 1,
+        explanation: `Dans le modèle de Lewis de O<sub>2</sub> (O=O), les deux atomes mettent en commun 4 électrons (2 doublets liants = liaison double) et chaque oxygène conserve 2 doublets non liants (4 au total), vérifiant ainsi l’octet.`
+      },
+      {
+        id: 15,
+        chapter: 2,
+        tag: `Liaisons multiples`,
+        prompt: `Quelle représentation correspond à la molécule de diazote (N<sub>2</sub>) dans le modèle de Lewis ?`,
+        options: [
+          `Une liaison simple N–N avec 3 doublets non liants sur chaque N`,
+          `Une liaison double N=N avec 2 doublets non liants sur chaque N`,
+          `Une liaison triple N≡N (6 électrons partagés) avec 1 doublet non liant sur chaque N`,
+          `Une liaison quadruple sans doublet non liant`
+        ],
+        correct: 2,
+        explanation: `Chaque atome d’azote engage ses 3 électrons célibataires pour former une liaison triple N≡N (3 doublets liants = 6 électrons) et garde 1 doublet non liant : chaque N est bien entouré de 8 électrons.`,
+        diagram: `lewis_n2`
+      },
+      {
+        id: 16,
+        chapter: 2,
+        tag: `Application`,
+        prompt: `Dans la molécule de dioxyde de carbone (CO<sub>2</sub>), comment sont répartis les doublets autour du carbone et des deux oxygènes ?`,
+        options: [
+          `Deux liaisons simples C–O et 2 doublets non liants sur le carbone`,
+          `Deux liaisons doubles O=C=O et 2 doublets non liants sur chaque oxygène`,
+          `Une liaison triple C≡O et une liaison simple C–O`,
+          `Deux liaisons doubles O=C=O et 1 doublet non liant sur le carbone`
+        ],
+        correct: 1,
+        explanation: `Le carbone forme deux liaisons doubles (4 doublets liants autour de C, 0 doublet non liant) et chaque oxygène porte 2 doublets liants et 2 doublets non liants : les trois atomes vérifient la règle de l’octet.`
+      },
+      {
+        id: 17,
+        chapter: 2,
+        tag: `Liaisons multiples`,
+        prompt: `Quelle formule de Lewis respecte la règle de l’octet (et du duet pour H) pour le cyanure d’hydrogène (HCN) ?`,
+        options: [
+          `H–C=N avec 2 doublets non liants sur N`,
+          `H–C≡N avec 1 doublet non liant sur N`,
+          `H=C=N avec 1 doublet non liant sur C`,
+          `H–N≡C avec 1 doublet non liant sur C`
+        ],
+        correct: 1,
+        explanation: `Dans H–C≡N, le carbone central forme 1 liaison simple avec H et 1 liaison triple avec N (soit 4 doublets liants = octet). L’azote forme 3 liaisons avec C et conserve 1 doublet non liant (octet).`
+      },
+      {
+        id: 18,
+        chapter: 2,
+        tag: `Comptage`,
+        prompt: `Combien d’électrons de valence au total sont mobilisés pour construire la structure de Lewis de l’acétylène (éthyne, C<sub>2</sub>H<sub>2</sub>) ?`,
+        options: [
+          `8 électrons (4 doublets)`,
+          `10 électrons (5 doublets)`,
+          `12 électrons (6 doublets)`,
+          `14 électrons (7 doublets)`
+        ],
+        correct: 1,
+        explanation: `Chaque carbone apporte 4 électrons de valence et chaque hydrogène 1 : 2 × 4 + 2 × 1 = 10 électrons (5 doublets), répartis en deux liaisons simples C–H et une liaison triple C≡C (H–C≡C–H).`
+      },
+      {
+        id: 19,
+        chapter: 2,
+        tag: `Application`,
+        prompt: `Dans la molécule de méthanal (CH<sub>2</sub>O), quelle est l’organisation des liaisons autour de l’atome de carbone ?`,
+        options: [
+          `2 liaisons simples C–H, 1 liaison double C=O et 0 doublet non liant sur C`,
+          `2 liaisons simples C–H, 1 liaison simple C–O et 1 doublet non liant sur C`,
+          `2 liaisons doubles C=H et 1 liaison simple C–O`,
+          `2 liaisons simples C–H et 1 liaison triple C≡O`
+        ],
+        correct: 0,
+        explanation: `Le carbone forme 2 liaisons simples avec H et 1 liaison double avec O (soit 4 doublets liants autour de C et aucun doublet libre). L’oxygène porte quant à lui 2 doublets non liants.`
+      },
+      {
+        id: 20,
+        chapter: 2,
+        tag: `Ion polyatomique`,
+        prompt: `Combien d’électrons de valence au total entrent dans la structure de Lewis du cation ammonium (NH<sub>4</sub><sup>+</sup>) ?`,
+        options: [
+          `9 électrons`,
+          `10 électrons`,
+          `8 électrons (4 doublets liants)`,
+          `7 électrons`
+        ],
+        correct: 2,
+        explanation: `N apporte 5 électrons, les 4 H en apportent 4, et la charge +1 retire 1 électron : 5 + 4 − 1 = 8 électrons de valence, formant 4 liaisons simples N–H. L’azote porte une charge formelle +1 et vérifie l’octet.`
+      },
+
+      // === CHAPITRE 3 : LACUNE ÉLECTRONIQUE & HYPERVALENCE (Q21–Q30) ===
+      {
+        id: 21,
+        chapter: 3,
+        tag: `Cours`,
+        prompt: `À quoi correspond une « lacune électronique » sur un atome dans le modèle de Lewis ?`,
+        options: [
+          `À la présence de plus de 8 électrons sur sa couche de valence`,
+          `Au manque d’un doublet d’électrons pour vérifier la règle de l’octet, représenté par une case vide`,
+          `À la rupture spontanée d’une liaison covalente triple`,
+          `À la présence d’un électron célibataire supplémentaire`
+        ],
+        correct: 1,
+        explanation: `Il y a une lacune électronique lorsqu’il manque un doublet d’électrons (2 électrons) à un atome pour atteindre l’octet (il n’a que 6 électrons de valence). On la symbolise par une case vide.`
+      },
+      {
+        id: 22,
+        chapter: 3,
+        tag: `Cours`,
+        prompt: `Comment appelle-t-on une molécule possédant une lacune électronique sur un atome et capable d’accepter un doublet d’électrons ?`,
+        options: [
+          `Une Base de Lewis`,
+          `Un composé hypervalent`,
+          `Un Acide de Lewis`,
+          `Un gaz rare`
+        ],
+        correct: 2,
+        explanation: `Une molécule présentant une lacune électronique peut recevoir un doublet d’électrons dans sa case vide : c’est un Acide de Lewis (accepteur de doublet).`
+      },
+      {
+        id: 23,
+        chapter: 3,
+        tag: `Application`,
+        prompt: `Dans le trifluorure de bore (BF<sub>3</sub>), combien d’électrons entourent l’atome central de bore (<sub>5</sub>B, 3 électrons de valence) ?`,
+        options: [
+          `8 électrons (règle de l’octet respectée)`,
+          `6 électrons (3 doublets liants) et 1 lacune électronique`,
+          `10 électrons par extension de l’octet`,
+          `4 électrons et 2 lacunes électroniques`
+        ],
+        correct: 1,
+        explanation: `Le bore (<sub>5</sub>B, 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>1</sup>) possède 3 électrons de valence et forme 3 liaisons simples B–F : il n’est entouré que de 6 électrons et présente 1 lacune électronique (case vide).`,
+        diagram: `lewis_bf3`
+      },
+      {
+        id: 24,
+        chapter: 3,
+        tag: `Cours`,
+        prompt: `Qu’est-ce qu’une liaison covalente de coordination (ou liaison dative) ?`,
+        options: [
+          `Une liaison où chaque atome fournit un électron célibataire`,
+          `Une liaison formée uniquement entre deux atomes porteurs d’une lacune électronique`,
+          `Une liaison multiple entre deux atomes d’oxygène`,
+          `Une liaison où un atome donneur fournit un doublet déjà constitué à un atome accepteur possédant une lacune électronique`
+        ],
+        correct: 3,
+        explanation: `Lors d’une liaison covalente de coordination, l’atome donneur (Base de Lewis) apporte un doublet non liant déjà constitué dans sa couche externe, et l’accepteur (Acide de Lewis) le reçoit dans sa lacune électronique (ex : H<sub>3</sub>N→BH<sub>3</sub>).`
+      },
+      {
+        id: 25,
+        chapter: 3,
+        tag: `Cours`,
+        prompt: `À partir de quelle période (ligne n du tableau périodique) les éléments peuvent-ils présenter un phénomène d’hypervalence (octet étendu) ?`,
+        options: [
+          `Uniquement à la période n = 1`,
+          `Dès la période n = 2`,
+          `À partir de la période n ≥ 3`,
+          `Uniquement à partir de la période n = 6`
+        ],
+        correct: 2,
+        explanation: `Seuls les éléments des lignes n ≥ 3 (comme P, S, Cl, Br, I, Xe…) peuvent dépasser 8 électrons sur leur couche de valence (extension de la règle de l’octet).`
+      },
+      {
+        id: 26,
+        chapter: 3,
+        tag: `Mécanisme`,
+        prompt: `Quel processus électronique permet à un atome de la 3e période d’entrer en hypervalence pour former davantage de liaisons covalentes ?`,
+        options: [
+          `Le désappariement d’un doublet de valence afin de rendre ses deux électrons disponibles pour des liaisons covalentes`,
+          `La promotion d’électrons de la couche de cœur 1s vers la couche externe`,
+          `L’absorption d’électrons libres provenant des noyaux voisins`,
+          `La fusion de deux cases quantiques vides`
+        ],
+        correct: 0,
+        explanation: `L’hypervalence résulte du désappariement d’un (ou plusieurs) doublet(s) de la couche de valence : les deux électrons ainsi séparés deviennent célibataires et peuvent former de nouvelles liaisons covalentes.`
+      },
+      {
+        id: 27,
+        chapter: 3,
+        tag: `Cours`,
+        prompt: `Pour un atome neutre et non chargé, quelle limite absolue s’applique à sa valence maximale ?`,
+        options: [
+          `Elle est toujours égale à 4`,
+          `Elle est égale au numéro atomique Z`,
+          `Elle vaut toujours 8 − Z`,
+          `Elle ne peut dépasser le nombre d’électrons de valence de l’atome`
+        ],
+        correct: 3,
+        explanation: `La valence (nombre de liaisons simples qu’un atome peut former) ne peut jamais dépasser son nombre d’électrons de valence pour un atome neutre, non chargé.`
+      },
+      {
+        id: 28,
+        chapter: 3,
+        tag: `Application`,
+        prompt: `Quelles sont les valences maximales respectives du phosphore (<sub>15</sub>P), du soufre (<sub>16</sub>S) et du chlore (<sub>17</sub>Cl) ?`,
+        options: [
+          `3, 2 et 1`,
+          `4, 4 et 4`,
+          `5, 6 et 7`,
+          `6, 7 et 8`
+        ],
+        correct: 2,
+        explanation: `Le phosphore (5 e<sup>−</sup> de valence) a une valence maximale de 5 (ex : PCl<sub>5</sub>), le soufre (6 e<sup>−</sup>) de 6 (ex : SF<sub>6</sub>), le chlore (7 e<sup>−</sup>) de 7 et l’argon (8 e<sup>−</sup>) de 8.`
+      },
+      {
+        id: 29,
+        chapter: 3,
+        tag: `Piège classique`,
+        prompt: `Pourquoi la molécule PCl<sub>5</sub> est-elle stable alors que NCl<sub>5</sub> n’existe pas ?`,
+        options: [
+          `Parce que P (période n = 3) peut étendre son octet à 10 électrons par hypervalence, alors que N (n = 2) respecte strictement la règle de l’octet`,
+          `Parce que l’azote n’a que 3 électrons de valence`,
+          `Parce que le chlore ne peut se lier qu’aux éléments de période ≥ 3`,
+          `Parce que NCl<sub>5</sub> nécessiterait une triple liaison entre N et Cl`
+        ],
+        correct: 0,
+        explanation: `L’azote appartient à la période n = 2 et ne peut pas dépasser 8 électrons (octet strict). Le phosphore appartient à la période n = 3 : il peut désapparier son doublet et accueillir 10 électrons (5 doublets liants) dans PCl<sub>5</sub>.`
+      },
+      {
+        id: 30,
+        chapter: 3,
+        tag: `Application`,
+        prompt: `Dans la molécule d’hexafluorure de soufre (SF<sub>6</sub>), combien d’électrons de valence entourent l’atome central de soufre (<sub>16</sub>S) ?`,
+        options: [
+          `8 électrons (4 doublets)`,
+          `10 électrons (5 doublets)`,
+          `12 électrons (6 doublets liants)`,
+          `14 électrons (7 doublets)`
+        ],
+        correct: 2,
+        explanation: `Dans SF<sub>6</sub>, le soufre (6 électrons de valence) désapparie ses deux doublets de valence et forme 6 liaisons covalentes simples S–F, soit 6 × 2 = 12 électrons autour de S (0 doublet libre).`
+      },
+
+      // === CHAPITRE 4 : VSEPR — SYMBOLISME ET GÉOMÉTRIES SANS DOUBLET LIBRE (n = 0) (Q31–Q40) ===
+      {
+        id: 31,
+        chapter: 4,
+        tag: `Cours`,
+        prompt: `Sur quel principe fondamental repose la méthode VSEPR (Valence Shell Electron Pair Repulsion) pour prédire la géométrie d’une molécule ?`,
+        options: [
+          `Les doublets électroniques s’attirent pour rapprocher les liaisons au maximum`,
+          `La géométrie adoptée est celle qui minimise les répulsions électroniques en maximisant les distances entre les doublets`,
+          `Tous les atomes cherchent à rester dans un même plan quel que soit le nombre de liaisons`,
+          `La géométrie ne dépend que de la masse molaire de l’atome central`
+        ],
+        correct: 1,
+        explanation: `La méthode VSEPR est un outil qualitatif basé sur la répulsion électrostatique des paires électroniques de la couche de valence : elles se disposent de façon à minimiser les répulsions, c’est-à-dire en maximisant leurs distances.`
+      },
+      {
+        id: 32,
+        chapter: 4,
+        tag: `Symbolisme`,
+        prompt: `Dans le symbolisme VSEPR AX<sub>m</sub>E<sub>n</sub>, que représentent exactement m et n ?`,
+        options: [
+          `m = nombre total d’atomes dans la molécule ; n = charge ionique`,
+          `m = nombre d’atomes X liés à l’atome central A ; n = nombre de doublets non liants autour de A`,
+          `m = somme des ordres de liaison (double = 2) ; n = nombre de lacunes électroniques`,
+          `m = numéro de période de A ; n = nombre d’atomes d’hydrogène`
+        ],
+        correct: 1,
+        explanation: `A désigne l’atome central, m est le nombre d’atomes X liés à A (une liaison multiple ne compte que pour 1 voisin X) et n est le nombre de doublets libres (non liants) portés par l’atome central A.`
+      },
+      {
+        id: 33,
+        chapter: 4,
+        tag: `Application`,
+        prompt: `Quel est le type VSEPR, la géométrie et l’angle de liaison O–C–O de la molécule de dioxyde de carbone (CO<sub>2</sub>) ?`,
+        options: [
+          `AX<sub>2</sub>E<sub>2</sub>, coudée, 104,5°`,
+          `AX<sub>4</sub>, tétraédrique, 109,5°`,
+          `AX<sub>2</sub>, linéaire, 180°`,
+          `AX<sub>2</sub>E<sub>1</sub>, coudée, < 120°`
+        ],
+        correct: 2,
+        explanation: `Dans O=C=O, le carbone est lié à 2 atomes d’oxygène (m = 2, chaque double liaison compte pour une seule direction) et n’a aucun doublet libre (n = 0). Le type est donc AX<sub>2</sub> : géométrie linéaire, angle de 180°.`,
+        diagram: `vsepr_ax2`
+      },
+      {
+        id: 34,
+        chapter: 4,
+        tag: `Tableau VSEPR`,
+        prompt: `Quelle géométrie et quel angle de liaison correspondent au type VSEPR AX<sub>3</sub> (exemple : BF<sub>3</sub>) ?`,
+        options: [
+          `Pyramide trigonale, ~107°`,
+          `Trigonale plane, 120°`,
+          `Tétraédrique, 109,5°`,
+          `Forme en T, 90°`
+        ],
+        correct: 1,
+        explanation: `Pour m + n = 3 avec n = 0 (AX<sub>3</sub>), les trois liaisons se placent dans un même plan aux sommets d’un triangle équilatéral autour de A : géométrie trigonale plane, angles de 120°.`,
+        diagram: `vsepr_ax3`
+      },
+      {
+        id: 35,
+        chapter: 4,
+        tag: `Piège classique`,
+        prompt: `Dans la molécule BH<sub>3</sub> (ou BF<sub>3</sub>), la lacune électronique portée par le bore intervient-elle comme un doublet E dans la notation VSEPR ?`,
+        options: [
+          `Oui, elle compte pour n = 1, ce qui donne AX<sub>3</sub>E<sub>1</sub>`,
+          `Non, une lacune est une case vide sans électrons (aucune répulsion) : la molécule reste AX<sub>3</sub>, trigonale plane à 120°`,
+          `Oui, elle compte pour n = 2 car il manque deux électrons`,
+          `Non, elle fait passer la molécule en AX<sub>4</sub> tétraédrique`
+        ],
+        correct: 1,
+        explanation: `Une lacune électronique est une case quantique vide (0 électron) : elle ne crée aucune répulsion électronique. BF<sub>3</sub> et BH<sub>3</sub> sont donc bien de type AX<sub>3</sub> (trigonale plane, 120°), et jamais AX<sub>3</sub>E<sub>1</sub>.`
+      },
+      {
+        id: 36,
+        chapter: 4,
+        tag: `Tableau VSEPR`,
+        prompt: `Quel est le type VSEPR, la géométrie et l’angle idéal du méthane (CH<sub>4</sub>) et de l’ion ammonium (NH<sub>4</sub><sup>+</sup>) ?`,
+        options: [
+          `AX<sub>4</sub>, plan carré, 90°`,
+          `AX<sub>4</sub>, tétraédrique, 109,5°`,
+          `AX<sub>3</sub>E<sub>1</sub>, pyramide trigonale, 107°`,
+          `AX<sub>4</sub>, bipyramide trigonale, 120°`
+        ],
+        correct: 1,
+        explanation: `Dans CH<sub>4</sub> comme dans NH<sub>4</sub><sup>+</sup>, l’atome central est lié à 4 atomes H et ne possède aucun doublet non liant (AX<sub>4</sub>). Les 4 liaisons pointent vers les sommets d’un tétraèdre régulier avec un angle de 109,5°.`,
+        diagram: `vsepr_ax4`
+      },
+      {
+        id: 37,
+        chapter: 4,
+        tag: `Application`,
+        prompt: `Quel est le type VSEPR et la géométrie autour du carbone dans la molécule de méthanal (H<sub>2</sub>C=O) ?`,
+        options: [
+          `AX<sub>4</sub>, tétraédrique`,
+          `AX<sub>3</sub>, trigonale plane (angles voisins de 120°)`,
+          `AX<sub>3</sub>E<sub>1</sub>, pyramide trigonale`,
+          `AX<sub>2</sub>E<sub>1</sub>, coudée`
+        ],
+        correct: 1,
+        explanation: `Le carbone du méthanal possède 3 voisins (2 atomes H et 1 atome O, la liaison double C=O comptant pour une seule direction) et 0 doublet libre : type AX<sub>3</sub>, géométrie trigonale plane (~120°).`
+      },
+      {
+        id: 38,
+        chapter: 4,
+        tag: `Tableau VSEPR`,
+        prompt: `Quels sont le nom de la géométrie et les angles de liaison du type AX<sub>5</sub> (exemple : PCl<sub>5</sub>) ?`,
+        options: [
+          `Pyramide à base carrée, angles de 90° uniquement`,
+          `Bipyramide trigonale, angles de 90° (axial–équatorial), 120° (équatorial–équatorial) et 180° (axial–axial)`,
+          `Octaédrique, angles de 90° et 180°`,
+          `Tétraédrique, angles de 109,5°`
+        ],
+        correct: 1,
+        explanation: `Avec 5 voisins et 0 doublet libre (AX<sub>5</sub>), la géométrie est une bipyramide trigonale : 3 liaisons équatoriales à 120° entre elles dans un plan, et 2 liaisons axiales à 90° de ce plan (et 180° entre elles).`,
+        diagram: `vsepr_ax5`
+      },
+      {
+        id: 39,
+        chapter: 4,
+        tag: `Tableau VSEPR`,
+        prompt: `Quel type VSEPR, quelle géométrie et quels angles caractérisent l’hexafluorure de soufre (SF<sub>6</sub>) ?`,
+        options: [
+          `AX<sub>6</sub>, octaédrique, angles de 90° (et 180° entre liaisons opposées)`,
+          `AX<sub>6</sub>, hexagonale plane, angles de 60°`,
+          `AX<sub>5</sub>E<sub>1</sub>, pyramide à base carrée, angles < 90°`,
+          `AX<sub>6</sub>, bipyramide trigonale, angles de 120°`
+        ],
+        correct: 0,
+        explanation: `Dans SF<sub>6</sub>, le soufre porte 6 atomes de fluor et aucun doublet non liant (AX<sub>6</sub>). Les 6 liaisons se placent aux sommets d’un octaèdre régulier avec des angles de 90° (et 180° en opposition).`,
+        diagram: `vsepr_ax6`
+      },
+      {
+        id: 40,
+        chapter: 4,
+        tag: `Application`,
+        prompt: `Quels sont les types VSEPR respectifs de l’atome central dans HCN et dans SO<sub>3</sub> (soufre lié à 3 oxygènes, sans doublet non liant) ?`,
+        options: [
+          `AX<sub>4</sub> pour HCN et AX<sub>6</sub> pour SO<sub>3</sub>`,
+          `AX<sub>2</sub> (linéaire, 180°) pour HCN et AX<sub>3</sub> (trigonale plane, 120°) pour SO<sub>3</sub>`,
+          `AX<sub>2</sub>E<sub>1</sub> pour HCN et AX<sub>3</sub>E<sub>1</sub> pour SO<sub>3</sub>`,
+          `AX<sub>3</sub> pour HCN et AX<sub>4</sub> pour SO<sub>3</sub>`
+        ],
+        correct: 1,
+        explanation: `Dans H–C≡N, le carbone a 2 voisins (H et N) et 0 doublet libre → AX<sub>2</sub> (linéaire, 180°). Dans SO<sub>3</sub>, le soufre a 3 atomes O voisins et 0 doublet libre → AX<sub>3</sub> (trigonale plane, 120°).`
+      },
+
+      // === CHAPITRE 5 : VSEPR AVEC DOUBLETS NON LIANTS (n > 0), RÉPULSION & ANGLES (Q41–Q50) ===
+      {
+        id: 41,
+        chapter: 5,
+        tag: `Cours`,
+        prompt: `Pourquoi la présence d’un doublet non liant E sur l’atome central réduit-elle les angles entre les liaisons X–A–X par rapport à la géométrie idéale ?`,
+        options: [
+          `Parce qu’un doublet non liant E occupe un volume spatial supérieur à celui d’un doublet liant, exerçant une répulsion plus forte`,
+          `Parce qu’un doublet non liant attire les atomes X vers l’atome central, augmentant l’angle`,
+          `Parce qu’un doublet non liant n’exerce aucune répulsion électrostatique`,
+          `Parce que les doublets non liants annulent la charge du noyau central`
+        ],
+        correct: 0,
+        explanation: `Un doublet libre E n’est attiré que par un seul noyau : il est plus étalé et occupe un volume plus grand qu’un doublet liant. Les répulsions suivent l’ordre E–E > E–X > X–X, comprimant ainsi les angles de liaison.`
+      },
+      {
+        id: 42,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quelle est la géométrie et la valeur approximative d’angle d’une molécule de type AX<sub>2</sub>E<sub>1</sub> comme le dioxyde de soufre (SO<sub>2</sub>) ?`,
+        options: [
+          `Linéaire, 180°`,
+          `Coudée (en V), angle < 120° (~119°)`,
+          `Trigonale plane, 120°`,
+          `Pyramide trigonale, 107°`
+        ],
+        correct: 1,
+        explanation: `Pour m + n = 3 avec 1 doublet non liant (AX<sub>2</sub>E<sub>1</sub>), la figure de répulsion est trigonale plane, mais un sommet est occupé par le doublet E : la molécule est coudée avec un angle inférieur à 120°.`
+      },
+      {
+        id: 43,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quel est le type VSEPR, la géométrie et l’angle H–N–H de la molécule d’ammoniac (NH<sub>3</sub>) ?`,
+        options: [
+          `AX<sub>3</sub>, trigonale plane, 120°`,
+          `AX<sub>3</sub>E<sub>1</sub>, pyramide trigonale, angle < 109,5° (~107°)`,
+          `AX<sub>3</sub>E<sub>1</sub>, coudée, ~104,5°`,
+          `AX<sub>4</sub>, tétraédrique, 109,5°`
+        ],
+        correct: 1,
+        explanation: `L’azote dans NH<sub>3</sub> est entouré de 3 H et 1 doublet non liant : AX<sub>3</sub>E<sub>1</sub> (m + n = 4). La géométrie des atomes est une pyramide trigonale et la répulsion du doublet libre réduit l’angle de 109,5° à environ 107°.`,
+        diagram: `vsepr_ax3e1`
+      },
+      {
+        id: 44,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quel est le type VSEPR, la géométrie et l’angle H–O–H de la molécule d’eau (H<sub>2</sub>O) ?`,
+        options: [
+          `AX<sub>2</sub>, linéaire, 180°`,
+          `AX<sub>2</sub>E<sub>1</sub>, coudée, < 120°`,
+          `AX<sub>2</sub>E<sub>2</sub>, coudée (en V), angle < 109,5° (~104,5°)`,
+          `AX<sub>4</sub>, tétraédrique, 109,5°`
+        ],
+        correct: 2,
+        explanation: `L’oxygène de H<sub>2</sub>O est lié à 2 H et porte 2 doublets non liants : type AX<sub>2</sub>E<sub>2</sub> (m + n = 4). La molécule est coudée et les 2 doublets libres compriment fortement l’angle jusqu’à environ 104,5°.`,
+        diagram: `vsepr_ax2e2`
+      },
+      {
+        id: 45,
+        chapter: 5,
+        tag: `Comparaison`,
+        prompt: `Comment classer par ordre décroissant les angles de liaison H–A–H dans la série CH<sub>4</sub>, NH<sub>3</sub> et H<sub>2</sub>O (où m + n = 4) ?`,
+        options: [
+          `H<sub>2</sub>O > NH<sub>3</sub> > CH<sub>4</sub>`,
+          `NH<sub>3</sub> > CH<sub>4</sub> > H<sub>2</sub>O`,
+          `CH<sub>4</sub> (109,5°) > NH<sub>3</sub> (107°) > H<sub>2</sub>O (104,5°)`,
+          `Les trois angles sont strictement égaux à 109,5°`
+        ],
+        correct: 2,
+        explanation: `Dans ces trois édifices à m + n = 4, le nombre n de doublets non liants augmente de 0 (CH<sub>4</sub>) à 1 (NH<sub>3</sub>) puis 2 (H<sub>2</sub>O). Chaque doublet non liant supplémentaire accentue la compression de l’angle H–A–H.`
+      },
+      {
+        id: 46,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Dans la molécule SF<sub>4</sub> (type AX<sub>4</sub>E<sub>1</sub>, m + n = 5), quelle position occupe le doublet non liant et quelle géométrie en résulte ?`,
+        options: [
+          `Position axiale, donnant une pyramide à base carrée`,
+          `Position équatoriale, donnant une géométrie en bascule (tétraèdre déformé) avec angles < 90° et < 120°`,
+          `Position équatoriale, donnant une géométrie en forme de T`,
+          `Position axiale, donnant un tétraèdre régulier de 109,5°`
+        ],
+        correct: 1,
+        explanation: `Dans une bipyramide trigonale (m + n = 5), les doublets non liants occupent toujours les sites équatoriaux (moins encombrés : seulement 2 voisins à 90° contre 3 en site axial). AX<sub>4</sub>E<sub>1</sub> forme une géométrie en bascule.`
+      },
+      {
+        id: 47,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quel est le type VSEPR, la géométrie et la valeur d’angle du trifluorure de chlore (ClF<sub>3</sub>, où Cl porte 3 liaisons simples et 2 doublets non liants) ?`,
+        options: [
+          `AX<sub>3</sub>E<sub>2</sub>, forme en T, angles < 90°`,
+          `AX<sub>3</sub>E<sub>2</sub>, trigonale plane, 120°`,
+          `AX<sub>3</sub>E<sub>1</sub>, pyramide trigonale, 107°`,
+          `AX<sub>3</sub>E<sub>2</sub>, linéaire, 180°`
+        ],
+        correct: 0,
+        explanation: `Dans ClF<sub>3</sub> (AX<sub>3</sub>E<sub>2</sub>, m + n = 5), les 2 doublets non liants se placent en positions équatoriales. Les 3 atomes de fluor dessinent une forme en T, avec des angles F–Cl–F légèrement inférieurs à 90°.`,
+        diagram: `vsepr_ax3e2`
+      },
+      {
+        id: 48,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quelle est la géométrie moléculaire du difluorure de xénon (XeF<sub>2</sub>, type AX<sub>2</sub>E<sub>3</sub>) ?`,
+        options: [
+          `Coudée, angle < 109,5°`,
+          `Coudée, angle < 120°`,
+          `Linéaire, angle exactement égal à 180°`,
+          `Plan carré, angles de 90°`
+        ],
+        correct: 2,
+        explanation: `Dans XeF<sub>2</sub> (AX<sub>2</sub>E<sub>3</sub>, m + n = 5), les 3 doublets non liants occupent les 3 positions équatoriales à 120° les unes des autres, et les 2 atomes de fluor sont en positions axiales opposées : la molécule est linéaire (180°).`
+      },
+      {
+        id: 49,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quel est le type VSEPR et la géométrie du pentafluorure de brome (BrF<sub>5</sub>, où Br porte 5 liaisons simples et 1 doublet non liant) ?`,
+        options: [
+          `AX<sub>5</sub>, bipyramide trigonale (90° et 120°)`,
+          `AX<sub>5</sub>E<sub>1</sub>, pyramide à base carrée, angles < 90°`,
+          `AX<sub>5</sub>E<sub>1</sub>, plan carré, 90°`,
+          `AX<sub>5</sub>E<sub>1</sub>, bascule, < 90° et < 120°`
+        ],
+        correct: 1,
+        explanation: `Avec m = 5 et n = 1 (AX<sub>5</sub>E<sub>1</sub>, m + n = 6, figure octaédrique), le doublet libre occupe l’un des 6 sommets : les 5 atomes liés forment une pyramide à base carrée avec des angles comprimés en dessous de 90°.`
+      },
+      {
+        id: 50,
+        chapter: 5,
+        tag: `Tableau VSEPR`,
+        prompt: `Quelle est la géométrie du tétrafluorure de xénon (XeF<sub>4</sub>, où Xe porte 4 liaisons simples et 2 doublets non liants) ?`,
+        options: [
+          `Tétraédrique, 109,5°`,
+          `Bascule, < 90° et < 120°`,
+          `Plan carré (carrée plane), angles de 90°`,
+          `Pyramide trigonale, 107°`
+        ],
+        correct: 2,
+        explanation: `Dans XeF<sub>4</sub> (AX<sub>4</sub>E<sub>2</sub>, m + n = 6), les 2 doublets non liants se placent en positions opposées (à 180°) pour minimiser la répulsion E–E : les 4 atomes de fluor forment un plan carré exact avec des angles de 90°.`,
+        diagram: `vsepr_ax4e2`
+      }
+    ];
+
+    // Diagrammes SVG vectoriels utilisant uniquement les variables CSS (:root)
+    function renderChemDiagram(key) {
+      if (!key) return ``;
+      const diagrams = {
+        lewis_h2o: {
+          caption: `Lewis H₂O : 2 liants (bleu), 2 libres (rouge)`,
+          svg: `<svg viewBox="0 0 220 120" role="img" aria-label="Schéma de Lewis de l'eau H2O">
+            <line x1="110" y1="60" x2="55" y2="85" class="svg-bond"/>
+            <line x1="110" y1="60" x2="165" y2="85" class="svg-bond"/>
+            <line x1="98" y1="30" x2="122" y2="30" class="svg-lone"/>
+            <line x1="82" y1="45" x2="94" y2="33" class="svg-lone"/>
+            <circle cx="110" cy="58" r="16" class="svg-atom-center"/>
+            <text x="110" y="58" class="svg-label">O</text>
+            <circle cx="48" cy="88" r="13" class="svg-atom-bg"/>
+            <text x="48" y="88" class="svg-label">H</text>
+            <circle cx="172" cy="88" r="13" class="svg-atom-bg"/>
+            <text x="172" y="88" class="svg-label">H</text>
+          </svg>`
+        },
+        lewis_n2: {
+          caption: `Lewis N₂ : triple liaison + 1 doublet libre / N`,
+          svg: `<svg viewBox="0 0 220 100" role="img" aria-label="Schéma de Lewis du diazote N2">
+            <line x1="76" y1="42" x2="144" y2="42" class="svg-bond"/>
+            <line x1="76" y1="50" x2="144" y2="50" class="svg-bond"/>
+            <line x1="76" y1="58" x2="144" y2="58" class="svg-bond"/>
+            <line x1="36" y1="38" x2="36" y2="62" class="svg-lone"/>
+            <line x1="184" y1="38" x2="184" y2="62" class="svg-lone"/>
+            <circle cx="64" cy="50" r="16" class="svg-atom-center"/>
+            <text x="64" y="50" class="svg-label">N</text>
+            <circle cx="156" cy="50" r="16" class="svg-atom-center"/>
+            <text x="156" y="50" class="svg-label">N</text>
+          </svg>`
+        },
+        lewis_bf3: {
+          caption: `Lewis BF₃ : 6 e⁻ + 1 lacune (case vide orange)`,
+          svg: `<svg viewBox="0 0 220 130" role="img" aria-label="Schéma de Lewis de BF3 avec lacune électronique sur B">
+            <line x1="110" y1="70" x2="55" y2="95" class="svg-bond"/>
+            <line x1="110" y1="70" x2="165" y2="95" class="svg-bond"/>
+            <line x1="110" y1="70" x2="110" y2="112" class="svg-bond"/>
+            <rect x="96" y="24" width="28" height="14" rx="2" class="svg-lacune"/>
+            <circle cx="110" cy="64" r="16" class="svg-atom-center"/>
+            <text x="110" y="64" class="svg-label">B</text>
+            <circle cx="46" cy="98" r="14" class="svg-atom-bg"/>
+            <text x="46" y="98" class="svg-label">F</text>
+            <circle cx="174" cy="98" r="14" class="svg-atom-bg"/>
+            <text x="174" y="98" class="svg-label">F</text>
+            <circle cx="110" cy="112" r="13" class="svg-atom-bg"/>
+            <text x="110" y="112" class="svg-label">F</text>
+          </svg>`
+        },
+        vsepr_ax2: {
+          caption: `AX₂ · Linéaire · 180°`,
+          svg: `<svg viewBox="0 0 220 95" role="img" aria-label="Géométrie linéaire AX2 à 180 degrés">
+            <line x1="42" y1="52" x2="178" y2="52" class="svg-bond"/>
+            <path d="M 78 52 A 32 32 0 0 1 142 52" class="svg-angle-arc"/>
+            <text x="110" y="18" class="svg-angle-text">180°</text>
+            <circle cx="110" cy="52" r="15" class="svg-atom-center"/>
+            <text x="110" y="52" class="svg-label">A</text>
+            <circle cx="40" cy="52" r="14" class="svg-atom-bg"/>
+            <text x="40" y="52" class="svg-label">X</text>
+            <circle cx="180" cy="52" r="14" class="svg-atom-bg"/>
+            <text x="180" y="52" class="svg-label">X</text>
+          </svg>`
+        },
+        vsepr_ax3: {
+          caption: `AX₃ · Trigonale plane · 120°`,
+          svg: `<svg viewBox="0 0 220 135" role="img" aria-label="Géométrie trigonale plane AX3 à 120 degrés">
+            <line x1="110" y1="72" x2="110" y2="24" class="svg-bond"/>
+            <line x1="110" y1="72" x2="62" y2="104" class="svg-bond"/>
+            <line x1="110" y1="72" x2="158" y2="104" class="svg-bond"/>
+            <path d="M 110 44 A 28 28 0 0 1 134 86" class="svg-angle-arc"/>
+            <text x="150" y="54" class="svg-angle-text">120°</text>
+            <circle cx="110" cy="72" r="15" class="svg-atom-center"/>
+            <text x="110" y="72" class="svg-label">A</text>
+            <circle cx="110" cy="22" r="13" class="svg-atom-bg"/>
+            <text x="110" y="22" class="svg-label">X</text>
+            <circle cx="58" cy="106" r="13" class="svg-atom-bg"/>
+            <text x="58" y="106" class="svg-label">X</text>
+            <circle cx="162" cy="106" r="13" class="svg-atom-bg"/>
+            <text x="162" y="106" class="svg-label">X</text>
+          </svg>`
+        },
+        vsepr_ax4: {
+          caption: `AX₄ · Tétraédrique · 109,5°`,
+          svg: `<svg viewBox="0 0 220 140" role="img" aria-label="Géométrie tétraédrique AX4 à 109,5 degrés">
+            <line x1="110" y1="74" x2="110" y2="24" class="svg-bond"/>
+            <line x1="110" y1="74" x2="162" y2="90" class="svg-bond-back"/>
+            <line x1="110" y1="74" x2="60" y2="96" class="svg-bond"/>
+            <line x1="110" y1="74" x2="122" y2="120" class="svg-bond-front"/>
+            <path d="M 110 46 A 28 28 0 0 0 85 88" class="svg-angle-arc"/>
+            <text x="64" y="54" class="svg-angle-text">109,5°</text>
+            <circle cx="110" cy="74" r="15" class="svg-atom-center"/>
+            <text x="110" y="74" class="svg-label">A</text>
+            <circle cx="110" cy="22" r="13" class="svg-atom-bg"/>
+            <text x="110" y="22" class="svg-label">X</text>
+            <circle cx="58" cy="98" r="13" class="svg-atom-bg"/>
+            <text x="58" y="98" class="svg-label">X</text>
+            <circle cx="164" cy="90" r="13" class="svg-atom-bg"/>
+            <text x="164" y="90" class="svg-label">X</text>
+            <circle cx="122" cy="122" r="13" class="svg-atom-bg"/>
+            <text x="122" y="122" class="svg-label">X</text>
+          </svg>`
+        },
+        vsepr_ax5: {
+          caption: `AX₅ · Bipyramide trigonale · 90° / 120°`,
+          svg: `<svg viewBox="0 0 220 145" role="img" aria-label="Géométrie bipyramide trigonale AX5">
+            <line x1="110" y1="72" x2="110" y2="20" class="svg-bond"/>
+            <line x1="110" y1="72" x2="110" y2="126" class="svg-bond"/>
+            <line x1="110" y1="72" x2="54" y2="72" class="svg-bond"/>
+            <line x1="110" y1="72" x2="156" y2="54" class="svg-bond-back"/>
+            <line x1="110" y1="72" x2="154" y2="94" class="svg-bond-front"/>
+            <text x="72" y="48" class="svg-angle-text">90°</text>
+            <text x="180" y="74" class="svg-angle-text">120°</text>
+            <circle cx="110" cy="72" r="14" class="svg-atom-center"/>
+            <text x="110" y="72" class="svg-label">A</text>
+            <circle cx="110" cy="20" r="12" class="svg-atom-bg"/>
+            <text x="110" y="20" class="svg-label">X</text>
+            <circle cx="110" cy="126" r="12" class="svg-atom-bg"/>
+            <text x="110" y="126" class="svg-label">X</text>
+            <circle cx="52" cy="72" r="12" class="svg-atom-bg"/>
+            <text x="52" y="72" class="svg-label">X</text>
+            <circle cx="158" cy="54" r="12" class="svg-atom-bg"/>
+            <text x="158" y="54" class="svg-label">X</text>
+            <circle cx="156" cy="94" r="12" class="svg-atom-bg"/>
+            <text x="156" y="94" class="svg-label">X</text>
+          </svg>`
+        },
+        vsepr_ax6: {
+          caption: `AX₆ · Octaédrique · 90°`,
+          svg: `<svg viewBox="0 0 220 145" role="img" aria-label="Géométrie octaédrique AX6 à 90 degrés">
+            <line x1="110" y1="72" x2="110" y2="20" class="svg-bond"/>
+            <line x1="110" y1="72" x2="110" y2="126" class="svg-bond"/>
+            <line x1="110" y1="72" x2="64" y2="56" class="svg-bond-back"/>
+            <line x1="110" y1="72" x2="156" y2="56" class="svg-bond-back"/>
+            <line x1="110" y1="72" x2="64" y2="90" class="svg-bond-front"/>
+            <line x1="110" y1="72" x2="156" y2="90" class="svg-bond-front"/>
+            <text x="135" y="40" class="svg-angle-text">90°</text>
+            <circle cx="110" cy="72" r="14" class="svg-atom-center"/>
+            <text x="110" y="72" class="svg-label">A</text>
+            <circle cx="110" cy="20" r="11" class="svg-atom-bg"/>
+            <text x="110" y="20" class="svg-label">X</text>
+            <circle cx="110" cy="126" r="11" class="svg-atom-bg"/>
+            <text x="110" y="126" class="svg-label">X</text>
+            <circle cx="62" cy="56" r="11" class="svg-atom-bg"/>
+            <text x="62" y="56" class="svg-label">X</text>
+            <circle cx="158" cy="56" r="11" class="svg-atom-bg"/>
+            <text x="158" y="56" class="svg-label">X</text>
+            <circle cx="62" cy="90" r="11" class="svg-atom-bg"/>
+            <text x="62" y="90" class="svg-label">X</text>
+            <circle cx="158" cy="90" r="11" class="svg-atom-bg"/>
+            <text x="158" y="90" class="svg-label">X</text>
+          </svg>`
+        },
+        vsepr_ax3e1: {
+          caption: `AX₃E₁ (NH₃) · Pyramide trigonale · ~107°`,
+          svg: `<svg viewBox="0 0 220 135" role="img" aria-label="Géométrie pyramide trigonale NH3 AX3E1">
+            <ellipse cx="110" cy="34" rx="14" ry="22" class="svg-lobe"/>
+            <circle cx="105" cy="28" r="2.5" class="svg-lobe-dot"/>
+            <circle cx="115" cy="28" r="2.5" class="svg-lobe-dot"/>
+            <line x1="110" y1="68" x2="60" y2="96" class="svg-bond"/>
+            <line x1="110" y1="68" x2="160" y2="96" class="svg-bond-back"/>
+            <line x1="110" y1="68" x2="118" y2="112" class="svg-bond-front"/>
+            <text x="72" y="114" class="svg-angle-text">~107°</text>
+            <circle cx="110" cy="68" r="15" class="svg-atom-center"/>
+            <text x="110" y="68" class="svg-label">N</text>
+            <circle cx="58" cy="98" r="12" class="svg-atom-bg"/>
+            <text x="58" y="98" class="svg-label">H</text>
+            <circle cx="162" cy="98" r="12" class="svg-atom-bg"/>
+            <text x="162" y="98" class="svg-label">H</text>
+            <circle cx="118" cy="114" r="12" class="svg-atom-bg"/>
+            <text x="118" y="114" class="svg-label">H</text>
+          </svg>`
+        },
+        vsepr_ax2e2: {
+          caption: `AX₂E₂ (H₂O) · Coudée · ~104,5°`,
+          svg: `<svg viewBox="0 0 220 130" role="img" aria-label="Géométrie coudée de l'eau H2O AX2E2">
+            <ellipse cx="86" cy="38" rx="12" ry="20" transform="rotate(-30 86 38)" class="svg-lobe"/>
+            <ellipse cx="134" cy="38" rx="12" ry="20" transform="rotate(30 134 38)" class="svg-lobe"/>
+            <line x1="110" y1="68" x2="62" y2="102" class="svg-bond"/>
+            <line x1="110" y1="68" x2="158" y2="102" class="svg-bond"/>
+            <path d="M 86 85 A 28 28 0 0 0 134 85" class="svg-angle-arc"/>
+            <text x="110" y="114" class="svg-angle-text">104,5°</text>
+            <circle cx="110" cy="68" r="15" class="svg-atom-center"/>
+            <text x="110" y="68" class="svg-label">O</text>
+            <circle cx="58" cy="104" r="12" class="svg-atom-bg"/>
+            <text x="58" y="104" class="svg-label">H</text>
+            <circle cx="162" cy="104" r="12" class="svg-atom-bg"/>
+            <text x="162" y="104" class="svg-label">H</text>
+          </svg>`
+        },
+        vsepr_ax3e2: {
+          caption: `AX₃E₂ (ClF₃) · Forme en T · < 90°`,
+          svg: `<svg viewBox="0 0 220 140" role="img" aria-label="Géométrie en T de ClF3 AX3E2">
+            <ellipse cx="74" cy="48" rx="11" ry="20" transform="rotate(-55 74 48)" class="svg-lobe"/>
+            <ellipse cx="74" cy="92" rx="11" ry="20" transform="rotate(-125 74 92)" class="svg-lobe"/>
+            <line x1="116" y1="70" x2="122" y2="24" class="svg-bond"/>
+            <line x1="116" y1="70" x2="122" y2="116" class="svg-bond"/>
+            <line x1="116" y1="70" x2="174" y2="70" class="svg-bond"/>
+            <text x="152" y="48" class="svg-angle-text">&lt; 90°</text>
+            <circle cx="116" cy="70" r="15" class="svg-atom-center"/>
+            <text x="116" y="70" class="svg-label">Cl</text>
+            <circle cx="122" cy="22" r="12" class="svg-atom-bg"/>
+            <text x="122" y="22" class="svg-label">F</text>
+            <circle cx="122" cy="118" r="12" class="svg-atom-bg"/>
+            <text x="122" y="118" class="svg-label">F</text>
+            <circle cx="176" cy="70" r="12" class="svg-atom-bg"/>
+            <text x="176" y="70" class="svg-label">F</text>
+          </svg>`
+        },
+        vsepr_ax4e2: {
+          caption: `AX₄E₂ (XeF₄) · Plan carré · 90°`,
+          svg: `<svg viewBox="0 0 220 145" role="img" aria-label="Géométrie plan carré de XeF4 AX4E2">
+            <ellipse cx="110" cy="30" rx="12" ry="18" class="svg-lobe"/>
+            <ellipse cx="110" cy="116" rx="12" ry="18" class="svg-lobe"/>
+            <line x1="110" y1="73" x2="62" y2="56" class="svg-bond-back"/>
+            <line x1="110" y1="73" x2="158" y2="56" class="svg-bond-back"/>
+            <line x1="110" y1="73" x2="62" y2="90" class="svg-bond-front"/>
+            <line x1="110" y1="73" x2="158" y2="90" class="svg-bond-front"/>
+            <text x="184" y="74" class="svg-angle-text">90°</text>
+            <circle cx="110" cy="73" r="15" class="svg-atom-center"/>
+            <text x="110" y="73" class="svg-label">Xe</text>
+            <circle cx="60" cy="56" r="11" class="svg-atom-bg"/>
+            <text x="60" y="56" class="svg-label">F</text>
+            <circle cx="160" cy="56" r="11" class="svg-atom-bg"/>
+            <text x="160" y="56" class="svg-label">F</text>
+            <circle cx="60" cy="90" r="11" class="svg-atom-bg"/>
+            <text x="60" y="90" class="svg-label">F</text>
+            <circle cx="160" cy="90" r="11" class="svg-atom-bg"/>
+            <text x="160" y="90" class="svg-label">F</text>
+          </svg>`
+        }
+      };
+
+      const item = diagrams[key];
+      if (!item) return ``;
+      return `
+        <div class="chem-diagram">
+          ${item.svg}
+          <p class="chem-diagram-caption">${item.caption}</p>
+        </div>
+      `;
+    }
+
+    // État applicatif (persisté via notebookAppApi)
+    let appState = {
+      answers: {},         // { [questionId]: selectedOptionIndex }
+      chapterFilter: `all`,
+      statusFilter: `all`,
+      viewMode: `list`,    // 'list' | 'focus'
+      shuffled: false,
+      order: QUESTIONS.map(function (q) { return q.id; }),
+      focusIndex: 0
+    };
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    function getFilteredQuestions() {
+      const byId = {};
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        byId[QUESTIONS[i].id] = QUESTIONS[i];
+      }
+      const ordered = appState.order
+        .map(function (id) { return byId[id]; })
+        .filter(Boolean);
+
+      return ordered.filter(function (q) {
+        if (appState.chapterFilter !== `all` && String(q.chapter) !== String(appState.chapterFilter)) {
+          return false;
+        }
+        const chosen = appState.answers[String(q.id)];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q.correct;
+
+        if (appState.statusFilter === `unanswered` && isAnswered) return false;
+        if (appState.statusFilter === `correct` && !isCorrect) return false;
+        if (appState.statusFilter === `wrong` && (!isAnswered || isCorrect)) return false;
+        return true;
+      });
+    }
+
+    function computeStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      const byChapter = {
+        1: { total: 0, answered: 0, correct: 0 },
+        2: { total: 0, answered: 0, correct: 0 },
+        3: { total: 0, answered: 0, correct: 0 },
+        4: { total: 0, answered: 0, correct: 0 },
+        5: { total: 0, answered: 0, correct: 0 }
+      };
+
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        byChapter[q.chapter].total += 1;
+        const ans = appState.answers[String(q.id)];
+        if (ans !== undefined) {
+          answered += 1;
+          byChapter[q.chapter].answered += 1;
+          if (ans === q.correct) {
+            correct += 1;
+            byChapter[q.chapter].correct += 1;
+          } else {
+            wrong += 1;
+          }
+        }
+      }
+
+      return {
+        total: QUESTIONS.length,
+        answered: answered,
+        correct: correct,
+        wrong: wrong,
+        note20: (correct / QUESTIONS.length) * 20,
+        progressPct: Math.round((answered / QUESTIONS.length) * 100),
+        accuracyPct: answered > 0 ? Math.round((correct / answered) * 100) : null,
+        byChapter: byChapter
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            chapterFilter: appState.chapterFilter,
+            statusFilter: appState.statusFilter,
+            viewMode: appState.viewMode,
+            shuffled: appState.shuffled,
+            order: appState.order,
+            focusIndex: appState.focusIndex
+          });
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in non-host previews
+      }
+    }
+
+    function renderKPIs(stats) {
+      const kpiScore = document.getElementById(`kpi-score`);
+      const kpiNote20 = document.getElementById(`kpi-note-20`);
+      const chipGrade = document.getElementById(`chip-grade`);
+      const cardScore = document.getElementById(`card-score`);
+
+      if (kpiScore) kpiScore.textContent = `${stats.correct} / ${stats.total}`;
+      if (kpiNote20) {
+        const formatted = stats.note20.toFixed(1).replace(`.`, `,`);
+        kpiNote20.textContent = `Équivalent : ${formatted} / 20`;
+      }
+
+      if (chipGrade && cardScore) {
+        if (stats.answered === 0) {
+          chipGrade.textContent = `Prêt`;
+          chipGrade.setAttribute(`data-status`, `info`);
+          cardScore.setAttribute(`data-status`, `neutral`);
+        } else if (stats.answered < stats.total) {
+          chipGrade.textContent = `En cours (${stats.progressPct} %)`;
+          chipGrade.setAttribute(`data-status`, `info`);
+          cardScore.setAttribute(`data-status`, `neutral`);
+        } else if (stats.note20 >= 14) {
+          chipGrade.textContent = `Maîtrisé`;
+          chipGrade.setAttribute(`data-status`, `ok`);
+          cardScore.setAttribute(`data-status`, `ok`);
+        } else if (stats.note20 >= 10) {
+          chipGrade.textContent = `À consolider`;
+          chipGrade.setAttribute(`data-status`, `info`);
+          cardScore.setAttribute(`data-status`, `warn`);
+        } else {
+          chipGrade.textContent = `À retravailler`;
+          chipGrade.setAttribute(`data-status`, `alert`);
+          cardScore.setAttribute(`data-status`, `alert`);
+        }
+      }
+
+      const kpiProgress = document.getElementById(`kpi-progress`);
+      const progressFill = document.getElementById(`progress-fill`);
+      const cardProgress = document.getElementById(`card-progress`);
+      if (kpiProgress) kpiProgress.textContent = `${stats.answered} / ${stats.total}`;
+      if (progressFill) {
+        progressFill.style.width = `${stats.progressPct}%`;
+        progressFill.setAttribute(`data-status`, stats.progressPct >= 70 ? `ok` : `neutral`);
+      }
+      if (cardProgress) {
+        cardProgress.setAttribute(`data-status`, stats.answered === stats.total ? `ok` : `neutral`);
+      }
+
+      const kpiAccuracy = document.getElementById(`kpi-accuracy`);
+      const kpiAccDetail = document.getElementById(`kpi-accuracy-detail`);
+      const chipErrors = document.getElementById(`chip-errors`);
+      const cardAccuracy = document.getElementById(`card-accuracy`);
+
+      if (chipErrors) {
+        chipErrors.textContent = stats.wrong > 1 ? `${stats.wrong} erreurs` : `${stats.wrong} erreur`;
+        chipErrors.setAttribute(`data-status`, stats.wrong > 0 ? `alert` : `ok`);
+      }
+
+      if (kpiAccuracy && kpiAccDetail && cardAccuracy) {
+        if (stats.accuracyPct === null) {
+          kpiAccuracy.textContent = `—`;
+          kpiAccDetail.textContent = `Répondez à une première question pour calculer la précision.`;
+          kpiAccDetail.setAttribute(`data-status`, `neutral`);
+          cardAccuracy.setAttribute(`data-status`, `neutral`);
+        } else {
+          kpiAccuracy.textContent = `${stats.accuracyPct} %`;
+          kpiAccDetail.textContent = `${stats.correct} juste(s) sur ${stats.answered} répondue(s).`;
+          if (stats.accuracyPct >= 70) {
+            kpiAccDetail.setAttribute(`data-status`, `ok`);
+            cardAccuracy.setAttribute(`data-status`, `ok`);
+          } else {
+            kpiAccDetail.setAttribute(`data-status`, `alert`);
+            cardAccuracy.setAttribute(`data-status`, `alert`);
+          }
+        }
+      }
+
+      const chipMode = document.getElementById(`chip-mode`);
+      const btnMode = document.getElementById(`btn-toggle-mode`);
+      if (chipMode && btnMode) {
+        if (appState.viewMode === `focus`) {
+          chipMode.textContent = `Focus (1 par 1)`;
+          btnMode.textContent = `Afficher les 50 QCM`;
+        } else {
+          chipMode.textContent = `Liste (50)`;
+          btnMode.textContent = `Mode Focus (1 par 1)`;
+        }
+      }
+
+      const btnShuffle = document.getElementById(`btn-shuffle`);
+      if (btnShuffle) {
+        btnShuffle.textContent = appState.shuffled ? `Ordre normal (1–50)` : `Mélanger`;
+      }
+    }
+
+    function renderNavigator(filteredList) {
+      const navMatrix = document.getElementById(`nav-matrix`);
+      if (!navMatrix) return;
+
+      const activeId = appState.viewMode === `focus` && filteredList[appState.focusIndex]
+        ? filteredList[appState.focusIndex].id
+        : null;
+
+      let html = ``;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[String(q.id)];
+        let state = `unanswered`;
+        if (ans !== undefined) {
+          state = ans === q.correct ? `correct` : `wrong`;
+        }
+        const labelNum = String(q.id).padStart(2, `0`);
+        const isActive = activeId === q.id ? `true` : `false`;
+        html += `<button type="button" class="nav-cell" data-state="${state}" data-active="${isActive}" onclick="jumpToQuestion(${q.id})" aria-label="Aller à la question ${q.id}">${labelNum}</button>`;
+      }
+      navMatrix.innerHTML = html;
+    }
+
+    function buildQuestionCardHTML(q) {
+      const chosen = appState.answers[String(q.id)];
+      const isAnswered = chosen !== undefined;
+      const isCorrect = isAnswered && chosen === q.correct;
+
+      let resultAttr = `neutral`;
+      let statusChip = ``;
+      if (isAnswered) {
+        resultAttr = isCorrect ? `correct` : `wrong`;
+        statusChip = isCorrect
+          ? `<span class="chip" data-status="ok">Bonne réponse</span>`
+          : `<span class="chip" data-status="alert">À revoir (réponse ${LETTERS[q.correct]})</span>`;
+      }
+
+      let optionsHtml = ``;
+      for (let idx = 0; idx < q.options.length; idx++) {
+        let optState = `default`;
+        let iconHtml = ``;
+        if (isAnswered) {
+          if (idx === q.correct) {
+            optState = `correct`;
+            iconHtml = `<span class="opt-status-icon" aria-hidden="true"><i data-lucide="check-circle-2"></i></span>`;
+          } else if (idx === chosen && chosen !== q.correct) {
+            optState = `wrong`;
+            iconHtml = `<span class="opt-status-icon" aria-hidden="true"><i data-lucide="x-circle"></i></span>`;
+          } else {
+            optState = `muted`;
+          }
+        }
+
+        optionsHtml += `
+          <button type="button"
+                  class="option-btn"
+                  data-state="${optState}"
+                  ${isAnswered ? `disabled` : ``}
+                  onclick="selectOption(${q.id}, ${idx})">
+            <span class="opt-letter">${LETTERS[idx]}</span>
+            <span>${q.options[idx]}</span>
+            ${iconHtml}
+          </button>
+        `;
+      }
+
+      let explanationHtml = ``;
+      if (isAnswered) {
+        const diagramHtml = q.diagram ? renderChemDiagram(q.diagram) : ``;
+        const layoutClass = diagramHtml ? `explanation-layout has-diagram` : `explanation-layout`;
+        const headingText = isCorrect
+          ? `Exact ! Explication détaillée`
+          : `Correction · La bonne réponse était ${LETTERS[q.correct]}`;
+        explanationHtml = `
+          <div class="explanation-box" data-result="${resultAttr}">
+            <div class="${layoutClass}">
+              <div>
+                <p class="explanation-heading">${headingText}</p>
+                <p class="explanation-text">${q.explanation}</p>
+              </div>
+              ${diagramHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      const numStr = String(q.id).padStart(2, `0`);
+      return `
+        <article class="qcm-card" id="question-${q.id}" data-result="${resultAttr}">
+          <div class="qcm-meta">
+            <div class="qcm-badges">
+              <span class="q-num">Q${numStr} / 50</span>
+              <span class="chip" data-status="info">${CHAPTER_NAMES[q.chapter]}</span>
+              <span class="chip" data-status="neutral">${q.tag}</span>
+            </div>
+            ${statusChip}
+          </div>
+          <p class="q-prompt">${q.prompt}</p>
+          <div class="options-grid" role="group" aria-label="Propositions de la question ${q.id}">
+            ${optionsHtml}
+          </div>
+          ${explanationHtml}
+        </article>
+      `;
+    }
+
+    function renderQuestions(filteredList) {
+      const container = document.getElementById(`qcm-container`);
+      const focusNavBar = document.getElementById(`focus-nav-bar`);
+      const focusCounter = document.getElementById(`focus-counter`);
+      const btnPrev = document.getElementById(`btn-prev-focus`);
+      const btnNext = document.getElementById(`btn-next-focus`);
+      const listHeading = document.getElementById(`list-heading`);
+      const listMeta = document.getElementById(`list-meta`);
+
+      if (!container) return;
+
+      if (filteredList.length === 0) {
+        if (focusNavBar) focusNavBar.hidden = true;
+        if (listMeta) listMeta.textContent = `0 question affichée`;
+        container.innerHTML = `
+          <div class="empty-state">
+            <p class="q-prompt">Aucune question ne correspond aux filtres sélectionnés.</p>
+            <p class="kpi-caption">Réinitialisez les filtres pour retrouver l’ensemble des 50 QCM.</p>
+            <button type="button" class="btn btn-primary" onclick="clearFilters()">Afficher toutes les questions</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.focusIndex >= filteredList.length) {
+        appState.focusIndex = filteredList.length - 1;
+      }
+      if (appState.focusIndex < 0) {
+        appState.focusIndex = 0;
+      }
+
+      if (appState.viewMode === `focus`) {
+        if (focusNavBar) focusNavBar.hidden = false;
+        const currentQ = filteredList[appState.focusIndex];
+        if (listHeading) listHeading.textContent = `Mode Focus — Question par question`;
+        if (listMeta) listMeta.textContent = `${filteredList.length} question(s) dans ce filtre`;
+        if (focusCounter) focusCounter.textContent = `Question ${appState.focusIndex + 1} sur ${filteredList.length} (Q${String(currentQ.id).padStart(2, `0`)})`;
+        if (btnPrev) btnPrev.disabled = appState.focusIndex <= 0;
+        if (btnNext) btnNext.disabled = appState.focusIndex >= filteredList.length - 1;
+        container.innerHTML = buildQuestionCardHTML(currentQ);
+      } else {
+        if (focusNavBar) focusNavBar.hidden = true;
+        if (listHeading) listHeading.textContent = `Questionnaire interactif`;
+        if (listMeta) {
+          listMeta.textContent = filteredList.length > 1
+            ? `${filteredList.length} questions affichées`
+            : `1 question affichée`;
+        }
+        let allHtml = ``;
+        for (let i = 0; i < filteredList.length; i++) {
+          allHtml += buildQuestionCardHTML(filteredList[i]);
+        }
+        container.innerHTML = allHtml;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderSummary(stats) {
+      const summaryTitle = document.getElementById(`summary-title`);
+      const summaryVerdict = document.getElementById(`summary-verdict`);
+      const chapterBars = document.getElementById(`chapter-bars`);
+      const summaryCard = document.getElementById(`bilan-final`);
+
+      if (summaryTitle) {
+        const noteStr = stats.note20.toFixed(1).replace(`.`, `,`);
+        summaryTitle.textContent = stats.answered === 0
+          ? `Bilan de votre entraînement`
+          : `Score final provisoire : ${stats.correct} / ${stats.total} (${noteStr} / 20)`;
+      }
+
+      if (summaryVerdict && summaryCard) {
+        if (stats.answered === 0) {
+          summaryVerdict.textContent = `Commencez le questionnaire ci-dessus pour obtenir votre score détaillé et vos axes de révision par thème.`;
+          summaryCard.setAttribute(`data-status`, `neutral`);
+        } else if (stats.answered < stats.total) {
+          summaryVerdict.textContent = `Vous avez complété ${stats.answered} question(s) sur 50 (${stats.correct} juste(s), ${stats.wrong} erreur(s)). Terminez les ${stats.total - stats.answered} question(s) restante(s) pour obtenir votre note définitive sur 20.`;
+          summaryCard.setAttribute(`data-status`, `neutral`);
+        } else if (stats.note20 >= 17) {
+          summaryVerdict.textContent = `Excellent niveau ! Vous maîtrisez aussi bien le modèle de Lewis que les géométries VSEPR et les angles de liaison.`;
+          summaryCard.setAttribute(`data-status`, `ok`);
+        } else if (stats.note20 >= 14) {
+          summaryVerdict.textContent = `Très bon résultat : objectif LAS atteint. Relisez les rares erreurs ci-dessous pour verrouiller les 20/20 au concours.`;
+          summaryCard.setAttribute(`data-status`, `ok`);
+        } else if (stats.note20 >= 10) {
+          summaryVerdict.textContent = `Bases acquises, mais certaines subtilités (hypervalence, lacunes ou répulsion des doublets libres) méritent une relecture ciblée.`;
+          summaryCard.setAttribute(`data-status`, `warn`);
+        } else {
+          summaryVerdict.textContent = `Des lacunes persistent : reprenez le tableau mémo VSEPR en bas de page et filtrez sur « Erreurs à revoir » pour retravailler chaque notion.`;
+          summaryCard.setAttribute(`data-status`, `alert`);
+        }
+      }
+
+      if (chapterBars) {
+        let barsHtml = ``;
+        for (let ch = 1; ch <= 5; ch++) {
+          const cData = stats.byChapter[ch];
+          const pct = cData.answered > 0 ? Math.round((cData.correct / cData.total) * 100) : 0;
+          const accText = cData.answered > 0
+            ? `${cData.correct} / ${cData.total} réussies (${cData.answered}/${cData.total} traitées)`
+            : `0 / ${cData.total} traitées`;
+          let barStatus = `neutral`;
+          if (cData.answered > 0) {
+            barStatus = (cData.correct / cData.answered) >= 0.7 ? `ok` : `alert`;
+          }
+          barsHtml += `
+            <div class="chapter-row">
+              <div class="chapter-row-top">
+                <span>${CHAPTER_NAMES[ch]}</span>
+                <span class="mono-code">${accText}</span>
+              </div>
+              <div class="chapter-bar-track" aria-hidden="true">
+                <div class="chapter-bar-target"></div>
+                <div class="chapter-bar-fill" style="width: ${pct}%" data-status="${barStatus}"></div>
+              </div>
+            </div>
+          `;
+        }
+        chapterBars.innerHTML = barsHtml;
+      }
+    }
+
+    function syncFilterUI() {
+      const pills = document.querySelectorAll(`#chapter-filters .filter-pill`);
+      for (let i = 0; i < pills.length; i++) {
+        const p = pills[i];
+        const ch = p.getAttribute(`data-chapter`);
+        p.setAttribute(`aria-pressed`, ch === String(appState.chapterFilter) ? `true` : `false`);
+      }
+      const selectStatus = document.getElementById(`select-status`);
+      if (selectStatus) selectStatus.value = appState.statusFilter;
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      const filtered = getFilteredQuestions();
+      syncFilterUI();
+      renderKPIs(stats);
+      renderNavigator(filtered);
+      renderQuestions(filtered);
+      renderSummary(stats);
+    }
+
+    // Handlers déclarés avec `function` (hoisted) pour tous les événements HTML
+    function selectOption(questionId, optionIndex) {
+      const key = String(questionId);
+      if (appState.answers[key] !== undefined) return;
+      appState.answers[key] = optionIndex;
+      renderAll();
+      persistState();
+    }
+
+    function setChapterFilter(chapter) {
+      appState.chapterFilter = String(chapter);
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function setStatusFilter(status) {
+      appState.statusFilter = status;
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function clearFilters() {
+      appState.chapterFilter = `all`;
+      appState.statusFilter = `all`;
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function toggleViewMode() {
+      appState.viewMode = appState.viewMode === `list` ? `focus` : `list`;
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function stepFocus(delta) {
+      const filtered = getFilteredQuestions();
+      const next = appState.focusIndex + delta;
+      if (next < 0 || next >= filtered.length) return;
+      appState.focusIndex = next;
+      renderAll();
+      persistState();
+    }
+
+    function jumpToQuestion(questionId) {
+      if (appState.chapterFilter !== `all` || appState.statusFilter !== `all`) {
+        appState.chapterFilter = `all`;
+        appState.statusFilter = `all`;
+      }
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(function (q) { return q.id === questionId; });
+
+      if (appState.viewMode === `focus` && idx !== -1) {
+        appState.focusIndex = idx;
+        renderAll();
+        persistState();
+        const card = document.getElementById(`question-${questionId}`);
+        if (card) card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      } else {
+        renderAll();
+        persistState();
+        const card = document.getElementById(`question-${questionId}`);
+        if (card) card.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleShuffleOrder() {
+      if (!appState.shuffled) {
+        const arr = QUESTIONS.map(function (q) { return q.id; });
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        appState.order = arr;
+        appState.shuffled = true;
+      } else {
+        appState.order = QUESTIONS.map(function (q) { return q.id; });
+        appState.shuffled = false;
+      }
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-ghost`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Confirmer la réinitialisation ?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-ghost`);
+            btn.textContent = `Réinitialiser`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-ghost`);
+      btn.textContent = `Réinitialiser`;
+      appState.answers = {};
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+    }
+
+    function filterToErrors() {
+      appState.chapterFilter = `all`;
+      appState.statusFilter = `wrong`;
+      appState.focusIndex = 0;
+      renderAll();
+      persistState();
+      const heading = document.getElementById(`list-heading`);
+      if (heading) heading.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function scrollToSummary() {
+      const el = document.getElementById(`bilan-final`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function exportSummaryReport() {
+      const stats = computeStats();
+      const lines = [
+        `BILAN QCM — LIAISONS CHIMIQUES & GÉOMÉTRIE MOLÉCULAIRE (50 QCM)`,
+        `================================================================`,
+        `Score : ${stats.correct} / ${stats.total} (${stats.note20.toFixed(1)} / 20)`,
+        `Questions répondues : ${stats.answered} / ${stats.total}`,
+        `Erreurs : ${stats.wrong}`,
+        ``,
+        `Détail par chapitre :`
+      ];
+
+      for (let ch = 1; ch <= 5; ch++) {
+        const c = stats.byChapter[ch];
+        lines.push(`- ${CHAPTER_NAMES[ch]} : ${c.correct}/${c.total} réussies (${c.answered}/${c.total} traitées)`);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `bilan_qcm_liaisons_chimiques.txt`
+        });
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (saved.chapterFilter) appState.chapterFilter = String(saved.chapterFilter);
+            if (saved.statusFilter) appState.statusFilter = String(saved.statusFilter);
+            if (saved.viewMode === `focus` || saved.viewMode === `list`) appState.viewMode = saved.viewMode;
+            if (typeof saved.shuffled === `boolean`) appState.shuffled = saved.shuffled;
+            if (Array.isArray(saved.order) && saved.order.length === QUESTIONS.length) appState.order = saved.order;
+            if (typeof saved.focusIndex === `number`) appState.focusIndex = saved.focusIndex;
+          }
+        }
+      } catch (err) {
+        // Fallback to clean state if storage unavailable
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
